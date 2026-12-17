@@ -5,11 +5,12 @@ import { fileURLToPath } from 'url'
 import products from './products.js'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
-const data = path.join(dir, 'data')
+const data = process.env.VERCEL ? '/tmp/velura-data' : path.join(dir, 'data')
 fs.mkdirSync(data, { recursive: true })
 function save(name, row) {
   const file = path.join(data, name)
   const rows = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []
+  if (process.env.VERCEL) console.log(name, JSON.stringify(row))
   rows.push({ ...row, createdAt: new Date().toISOString() })
   fs.writeFileSync(file, JSON.stringify(rows, null, 2))
 }
@@ -48,4 +49,5 @@ const dist = path.join(dir, '../dist')
 app.use(express.static(dist))
 app.get(/^(?!\/api).*/, (req, res) => res.sendFile(path.join(dist, 'index.html')))
 const port = process.env.PORT || 5000
-app.listen(port, '127.0.0.1', () => console.log(`velura. is running: http://localhost:${port}`))
+if (!process.env.VERCEL) app.listen(port, '127.0.0.1', () => console.log(`velura. is running: http://localhost:${port}`))
+export default app

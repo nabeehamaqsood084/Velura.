@@ -1,0 +1,32 @@
+const C = { cl: 'Cleansers', to: 'Toners & Mists', se: 'Serums & Oils', mo: 'Moisturizers', ma: 'Masks & Scrubs', su: 'Sun, Eyes & Lips', st: 'Sets' }
+const p = (id, name, cat, price, size, description, howTo, ingredients, photo = true) => ({
+  id, name, category: C[cat], price, size, description, howTo, ingredients,
+  image: photo ? `/images/${String(id).padStart(2, '0')}.jpg` : null,
+})
+export default [
+  p(1,'Gentle Foam Cleanser','cl',1890,'150 ml','An airy foam that lifts away oil, dust and daily build-up while leaving skin soft and balanced.','Massage one pump onto damp skin for 30 seconds, then rinse. Use morning and night.','Coco-glucoside, glycerin, aloe vera'),
+  p(2,'Milk Cleanser','cl',2090,'200 ml','A silky milk cleanser for dry or easily tight skin. Cleans while adding a layer of comfort.','Massage over face and neck, then rinse or wipe with a soft damp cloth.','Oat extract, almond oil, glycerin'),
+  p(3,'Cleansing Balm','cl',2690,'100 ml','A rich balm that melts into an oil to dissolve makeup and sunscreen at the end of the day.','Melt a scoop between palms, massage on dry skin, add water and rinse.','Sunflower oil, shea butter, vitamin E'),
+  p(4,'Micellar Water','cl',1750,'200 ml','A light micellar water for quick makeup removal and a fresh, clean feel.','Soak a cotton pad and sweep over face, eyes and lips.','Micelles, chamomile water, panthenol'),
+  p(5,'Rose Petal Toner','to',2250,'100 ml','A hydrating, soothing toner with rose water that preps skin for serums.','Press into clean skin with hands or a cotton pad.','Rose water, glycerin, allantoin'),
+  p(6,'Rice Water Essence','to',2790,'150 ml','A brightening, hydrating essence that leaves skin looking smooth and luminous.','Pat a few drops onto skin after toner.','Rice ferment, niacinamide, betaine'),
+  p(7,'Calming Face Mist','to',1690,'100 ml','A fine mist to cool and refresh skin through the day, at home or on the go.','Close eyes and mist from 20 cm away, as needed.','Cucumber water, aloe vera, panthenol'),
+  p(8,'Vitamin C Serum','se',2990,'15 ml','A daily antioxidant serum for dull-looking skin and a more even-looking tone.','Apply 3-4 drops in the morning and follow with sunscreen.','Vitamin C, ferulic acid, orange extract'),
+  p(9,'Hyaluronic Serum','se',2790,'30 ml','Lightweight hydration that helps skin look plump and feel comfortable all day.','Apply to slightly damp skin, then seal with a moisturizer.','Hyaluronic acid, panthenol'),
+  p(10,'Niacinamide Serum','se',2590,'30 ml','A balancing serum that targets the look of pores, shine and uneven tone.','Apply 2 pumps morning and night before cream.','Niacinamide, zinc PCA'),
+  p(11,'Retinol Night Serum','se',3490,'30 ml','A night serum for smoother-looking texture and fine lines.','Use at night, starting twice a week. Wear sunscreen by day. Avoid during pregnancy or breastfeeding.','Retinol, squalane, vitamin E'),
+  p(12,'Golden Face Oil','se',3690,'30 ml','A golden blend of plant oils that gives skin a soft, healthy-looking glow.','Press 2-3 drops in as the last step of your night routine.','Argan oil, rosehip oil, jojoba oil'),
+  p(13,'Glow Hydrating Cream','mo',2490,'50 ml','An everyday hydrating cream for soft skin and a natural glow.','Smooth over face and neck morning and night.','Shea butter, squalane, glycerin'),
+  p(14,'Daily Gel Moisturizer','mo',2390,'50 ml','A cool, weightless gel that hydrates without heaviness. Great for oily and combination skin.','Apply a thin layer morning and night.','Aloe vera, hyaluronic acid, green tea'),
+  p(15,'Ceramide Barrier Cream','mo',2890,'50 ml','A comforting cream that supports the skin barrier when skin feels dry or stressed.','Apply after serum, morning and night.','Ceramides, cholesterol, fatty acids'),
+  p(16,'Overnight Repair Cream','mo',3290,'50 ml','A nourishing night cream so you wake up to rested, softer-feeling skin.','Apply generously as the last step before bed.','Peptides, shea butter, lavender'),
+  p(17,'Pink Clay Mask','ma',2190,'100 ml','A creamy clay mask that draws out excess oil and leaves skin looking clear.','Apply an even layer for 10 minutes, rinse. Use 1-2 times a week.','Pink kaolin clay, rose extract'),
+  p(18,'Honey Glow Mask','ma',2390,'100 ml','A golden mask that softens and revives tired, dull-looking skin.','Leave on for 15 minutes, then rinse. Use twice a week.','Honey, propolis, glycerin', false),
+  p(19,'Hydra Sheet Mask','ma',490,'25 ml','A single-use sheet mask soaked in essence for an instant drink of hydration.','Place on clean skin for 15 minutes, remove and pat in the rest.','Hyaluronic acid, aloe vera'),
+  p(20,'Oat Face Scrub','ma',1790,'100 ml','A gentle scrub that buffs away rough patches and leaves skin smooth.','Massage lightly on damp skin, rinse. Use once or twice a week.','Colloidal oat, jojoba beads'),
+  p(21,'Daily Sunscreen SPF 50','su',2450,'50 ml','A lightweight broad-spectrum sunscreen made for everyday wear.','Apply generously 15 minutes before sun. Reapply every 2 hours.','UV filters, vitamin E'),
+  p(22,'Tinted Sun Stick SPF 40','su',2650,'15 g','A tinted stick for easy sun protection and a touch of even color on the go.','Swipe over face and blend. Reapply every 2 hours.','Mineral UV filters, iron oxides'),
+  p(23,'Caffeine Eye Cream','su',1990,'15 ml','A cooling eye cream for tired-looking, puffy under-eyes.','Tap a small amount around the eye bone, morning and night.','Caffeine, peptides'),
+  p(24,'Shea Lip Balm','su',890,'15 g','A buttery balm that keeps lips soft through dry weather.','Apply whenever lips feel dry.','Shea butter, beeswax, vitamin E'),
+  p(25,'The Glow Ritual Set','st',7490,'3 products','Cleanse, treat and hydrate in one gift-ready box. The easiest way to start with velura.','Cleanse first, apply serum second, finish with cream.','Foam cleanser, serum, hydrating cream'),
+]
